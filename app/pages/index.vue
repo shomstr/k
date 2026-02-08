@@ -1,44 +1,9 @@
 <template>
-  <div class="container">
-    <!-- ХЕДЕР -->
-    <div class="header">
-      <div class="header-top">
-        <div class="logo">Busy Work</div>
-        <div class="moon-back">
-          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="41" viewBox="0 0 40 41" fill="none" class="theme-icon">
-            <g filter="url(#filter0_ii_49_29)">
-              <path d="M2 30.2941C18.8395 33.5632 30.9756 13.6364 18.9412 2C29.5309 2.26564 38 10.3093 38 20.189C38 30.2365 29.781 38.3781 18.9412 38.3781C12.1035 38.3781 5.51398 35.2089 2 30.2941Z" stroke="#CACACF" stroke-width="4" stroke-linejoin="round"/>
-            </g>
-            <defs>
-              <filter id="filter0_ii_49_29" x="-2" y="-2" width="44" height="44.3782" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                <feFlood flood-opacity="0" result="BackgroundImageFix"/>
-                <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-                <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
-                <feOffset dx="2" dy="2"/>
-                <feGaussianBlur stdDeviation="1.5"/>
-                <feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
-                <feColorMatrix type="matrix" values="0 0 0 0 0.938568 0 0 0 0 0.938568 0 0 0 0 0.938568 0 0 0 1 0"/>
-                <feBlend mode="normal" in2="shape" result="effect1_innerShadow_49_29"/>
-                <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
-                <feOffset dx="-2" dy="-2"/>
-                <feGaussianBlur stdDeviation="2"/>
-                <feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
-                <feColorMatrix type="matrix" values="0 0 0 0 0.938568 0 0 0 0 0.938568 0 0 0 0 0.938568 0 0 0 1 0"/>
-                <feBlend mode="normal" in2="effect1_innerShadow_49_29" result="effect2_innerShadow_49_29"/>
-              </filter>
-            </defs>
-          </svg>
-        </div>
-      </div>
-
-      <div class="header-bottom">
-        <div class="points">Очки: <strong>1 240</strong></div>
-        <div class="balance">Баланс: <strong>52 ₽</strong></div>
-      </div>
-    </div>
+  <div class="container" :class="{ light: isLightTheme }">
+    <AppHeader :is-light="isLightTheme" :toggle-theme="toggleTheme" />
 
     <!-- ЛИДЕРБОРД -->
-    <div class="lider-board">
+    <NuxtLink to="/top" class="lider-board">
       <div class="text-group">
         <div class="top">Топ лидеров</div>
         <div class="you">Вы: 99</div>
@@ -70,7 +35,7 @@
           </radialGradient>
         </defs>
       </svg>
-    </div>
+    </NuxtLink>
 
     <!-- ВАШИ ЗАДАЧИ -->
     <div class="tasks">
@@ -82,11 +47,10 @@
       </div>
       <!-- Здесь можно добавить список задач в будущем -->
     </div>
-
     <!-- ДВЕ КНОПКИ НА ОДНОЙ ЛИНИИ -->
     <div class="buttons-row">
       <!-- РЕЗЮМЕ -->
-      <div class="summary-card">
+      <NuxtLink to="/resume" class="summary-card">
         <div class="summary-content">
           <svg xmlns="http://www.w3.org/2000/svg" width="126" height="146" viewBox="0 0 126 146" fill="none" class="nicon">
             <g filter="url(#filter0_di_49_61)">
@@ -117,10 +81,10 @@
           </svg>
           <div class="summary-text">Резюме</div>
         </div>
-      </div>
+      </NuxtLink>
       
       <!-- СОЗДАТЬ ЗАДАЧУ -->
-      <div class="create-task-card">
+      <NuxtLink to="/create-task" class="create-task-card">
         <div class="create-task-content">
           <svg xmlns="http://www.w3.org/2000/svg" width="143" height="165" viewBox="0 0 143 165" fill="none" class="cicon">
             <g filter="url(#filter0_di_49_67)">
@@ -151,61 +115,50 @@
           </svg>
           <div class="create-task-text">Создать<br>задачу</div>
         </div>
-      </div>
+      </NuxtLink>
     </div>
 
     <!-- НАВИГАЦИОННАЯ ПАНЕЛЬ -->
-    <div class="nav-panel">
-      <!-- ЛЕВАЯ ЧАСТЬ - ВЫДЕЛЕННЫЙ ПРОФИЛЬ -->
-      <div class="nav-left selected">
-        <div class="nav-icon-container">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" class="nav-icon">
-            <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="#CFCFCF"/>
-            <path d="M12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16.4183 14 12 14Z" fill="#CFCFCF"/>
-          </svg>
-        </div>
-        <div class="nav-text">Профиль</div>
-      </div>
-      
-      <!-- ПРАВАЯ ЧАСТЬ - ПОИСК -->
-      <div class="nav-right">
-        <div class="nav-icon-container">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" class="nav-icon">
-            <path d="M15.5 14H14.71L14.43 13.73C15.41 12.59 16 11.11 16 9.5C16 5.91 13.09 3 9.5 3C5.91 3 3 5.91 3 9.5C3 13.09 5.91 16 9.5 16C11.11 16 12.59 15.41 13.73 14.43L14 14.71V15.5L19 20.49L20.49 19L15.5 14ZM9.5 14C7.01 14 5 11.99 5 9.5C5 7.01 7.01 5 9.5 5C11.99 5 14 7.01 14 9.5C14 11.99 11.99 14 9.5 14Z" fill="#373737"/>
-          </svg>
-        </div>
-        <div class="nav-text">Поиск</div>
-      </div>
-    </div>
+    <BottomNav :is-light="isLightTheme" />
   </div>
 </template>
+<script setup>
+import { ref, onMounted } from 'vue';
+import { useTheme } from '../../composables/useTheme'
+import AppHeader from '../../components/AppHeader.vue';
+import BottomNav from '../../components/BottomNav.vue';
 
+const { isLightTheme, toggleTheme } = useTheme()
+</script>
 <style scoped>
 .container {
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 100%;
-  padding: 16px 0;
-  gap: 46px;
+  padding: 20px 16px;
+  gap: 24px;
   position: relative;
-  padding-bottom: 90px; /* Отступ для навигационной панели */
+  padding-bottom: 100px;
+  box-sizing: border-box;
+  min-height: 100vh;
+  background: #121214;
+  color: #E2E2E5;
+  font-family: 'Inter', sans-serif;
 }
 
 /* --- HEADER --- */
 .header {
-  width: 420px;
+  width: 100%;
+  max-width: 420px;
   height: 112px;
   border-radius: 20px;
-  background: #CACACF;
-  box-shadow: 
-    10px 10px 10px 0 rgba(255, 255, 255, 0.35) inset,
-    -10px -10px 10px 0 rgba(174, 174, 192, 0.35) inset,
-    10px 10px 30px 0 rgba(174, 174, 192, 0.60),
-    -10px -10px 30px 0 rgba(255, 255, 255, 0.60);
+  background: #1A1A1D;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  border: 1px solid #2A2A2F;
 }
 
 .header-top {
@@ -213,113 +166,129 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 17px;
+  padding: 0 18px;
   box-sizing: border-box;
 }
 
 .logo {
-  color: #373737;
-  font-family: "Playfair Display", serif;
-  font-size: 33px;
+  color: #FFFFFF;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 28px;
   font-weight: 600;
-  line-height: normal;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
 }
 
+.container.light .logo {
+  color: #1C1C1E;
+}
 .moon-back {
-  width: 60px;
-  height: 60px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
-  background: #FF865E;
+  background: linear-gradient(135deg, #FF6B35, #FF2D7E);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 
-    10px 10px 10px 0 rgba(255, 255, 255, 0.35) inset,
-    -10px -10px 10px 0 rgba(174, 174, 192, 0.35) inset,
-    10px 10px 30px 0 rgba(174, 174, 192, 0.60),
-    -10px -10px 30px 0 rgba(255, 255, 255, 0.60);
+  box-shadow: 0 0 12px rgba(255, 45, 126, 0.4);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.moon-back:hover {
+  transform: scale(1.1);
+}
+
+.theme-icon {
+  width: 24px; /* уменьшил размер, чтобы поместилось в круг */
+  height: 24px;
 }
 
 .header-bottom {
   height: 40px;
-  background: rgba(0, 0, 0, 0.2);
+  background: rgba(30, 30, 35, 0.6);
   display: flex;
   justify-content: space-around;
   align-items: center;
-  color: white;
-  font-family: "Inter", sans-serif;
   font-size: 14px;
-  font-weight: 500;
-  backdrop-filter: blur(4px);
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  border-top: 1px solid #2A2A2F;
 }
 
 .header-bottom strong {
-  color: #FFD700;
+  color: #FFD166;
 }
 
 /* --- LEADERBOARD --- */
 .lider-board {
-  width: 420px;
+  width: 100%;
+  max-width: 420px;
   height: 123px;
   border-radius: 20px;
-  background: #CACACF;
-  box-shadow: 
-    10px 10px 10px 0 rgba(255, 255, 255, 0.35) inset,
-    -10px -10px 10px 0 rgba(174, 174, 192, 0.35) inset,
-    10px 10px 30px 0 rgba(174, 174, 192, 0.60),
-    -10px -10px 30px 0 rgba(255, 255, 255, 0.60);
+  background: #1A1A1D;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 24px;
+  padding: 0 20px;
   box-sizing: border-box;
+  border: 1px solid #2A2A2F;
+  position: relative;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  text-decoration: none;
+}
+
+.lider-board::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #FF2D7E, transparent);
 }
 
 .text-group {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 }
 
 .lider-board .top {
-  color: #373737;
-  font-family: "Playfair Display", serif;
-  font-size: 32px;
+  color: #FFFFFF;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 26px;
   font-weight: 600;
-  line-height: 1;
-  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
-  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: -0.3px;
 }
 
 .lider-board .you {
-  color: #373737;
-  font-family: "Playfair Display", serif;
-  font-size: 28px;
-  font-weight: 600;
-  line-height: 1;
-  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
-  margin: 0;
+  color: #A0A0A8;
+  font-size: 19px;
+  font-weight: 500;
 }
 
 .lider-board .ticon {
-  width: 136px;
-  height: 116px;
-  flex-shrink: 0;
+  width: 90px;
+  height: 80px;
+  opacity: 0.7;
 }
 
 /* --- ВАШИ ЗАДАЧИ --- */
 .tasks {
-  width: 420px;
-  height: 200px;
+  width: 100%;
+  max-width: 420px;
+  min-height: 160px;
   border-radius: 20px;
-  background: #CACACF;
-  box-shadow: 
-    10px 10px 10px 0 rgba(255, 255, 255, 0.35) inset,
-    -10px -10px 10px 0 rgba(174, 174, 192, 0.35) inset,
-    10px 10px 30px 0 rgba(174, 174, 192, 0.60),
-    -10px -10px 30px 0 rgba(255, 255, 255, 0.60);
+  background: #1A1A1D;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
   box-sizing: border-box;
-  padding: 16px 20px;
+  padding: 18px 20px;
+  border: 1px solid #2A2A2F;
 }
 
 .tasks-header {
@@ -330,117 +299,61 @@
 }
 
 .text-task {
-  color: #373737;
-  text-shadow: 5px 5px 20px rgba(0, 0, 0, 0.25);
-  font-family: "Playfair Display", serif;
-  font-size: 36px;
-  font-style: normal;
+  color: #FFFFFF;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 26px;
   font-weight: 600;
-  line-height: normal;
-  flex-shrink: 0;
+  text-transform: uppercase;
+  letter-spacing: -0.3px;
 }
 
 .roundd {
-  width: 40px;
-  height: 40px;
-  border-radius: 999px;
-  background: #FF865E;
-  box-shadow: 
-    6px 6px 10px 0 rgba(255, 255, 255, 0.35) inset,
-    -6px -6px 10px 0 rgba(174, 174, 192, 0.35) inset,
-    10px 10px 30px 0 rgba(174, 174, 192, 0.60),
-    -10px -10px 30px 0 rgba(255, 255, 255, 0.60);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF6B35, #FF2D7E);
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-}
-
-.roundd .rtext {
-  color: #CFCFCF;
-  text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.25);
-  font-family: "Inter", sans-serif;
-  font-size: 28px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: normal;
-  margin-top: 2px;
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  box-shadow: 0 0 8px rgba(255, 45, 126, 0.5);
 }
 
 /* --- ДВЕ КНОПКИ НА ОДНОЙ ЛИНИИ --- */
 .buttons-row {
   display: flex;
   justify-content: space-between;
-  width: 420px;
-  gap: 30px;
-}
-
-/* БЛОК РЕЗЮМЕ */
-.summary-card {
-  width: 195px;
-  height: 168px;
-  border-radius: 20px;
-  background: #CACACF;
-  box-shadow: 
-    10px 10px 10px 0 rgba(255, 255, 255, 0.35) inset,
-    -10px -10px 10px 0 rgba(174, 174, 192, 0.35) inset,
-    10px 10px 30px 0 rgba(174, 174, 192, 0.60),
-    -10px -10px 30px 0 rgba(255, 255, 255, 0.60);
-  box-sizing: border-box;
-  position: relative;
-  overflow: hidden;
-}
-
-.summary-content {
-  position: absolute;
-  top: 0;
-  left: 0;
   width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 18px 0 0.442px 18px;
+  max-width: 420px;
+  gap: 20px;
 }
 
-.nicon {
-  width: 105.243px;
-  height: 126px;
-  position: absolute;
-  top: 0;
-  right: 0;
-  z-index: 1;
-  opacity: 0.8;
-}
-
-.summary-text {
-  color: #373737;
-  font-family: "Playfair Display", serif;
-  font-size: 28px;
-  font-weight: 600;
-  line-height: normal;
-  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
-  position: relative;
-  z-index: 2;
-  margin-top: 18px;
-}
-
-/* БЛОК СОЗДАТЬ ЗАДАЧУ */
+.summary-card,
 .create-task-card {
-  width: 195px;
-  height: 168px;
+  width: 100%;
+  max-width: 195px;
+  height: 160px;
   border-radius: 20px;
-  background: #CACACF;
-  box-shadow: 
-    10px 10px 10px 0 rgba(255, 255, 255, 0.35) inset,
-    -10px -10px 10px 0 rgba(174, 174, 192, 0.35) inset,
-    10px 10px 30px 0 rgba(174, 174, 192, 0.60),
-    -10px -10px 30px 0 rgba(255, 255, 255, 0.60);
+  background: #1A1A1D;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
   box-sizing: border-box;
   position: relative;
   overflow: hidden;
+  border: 1px solid #2A2A2F;
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
 
+.summary-card:hover,
+.create-task-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 24px rgba(255, 45, 126, 0.25);
+  border-color: #FF2D7E;
+}
+
+.summary-content,
 .create-task-content {
   position: absolute;
   top: 0;
@@ -450,82 +363,70 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 18px 0 0.442px 18px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.nicon,
+.cicon {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  opacity: 0.2;
+}
+
+.nicon {
+  width: 70px;
+  height: 85px;
 }
 
 .cicon {
-  width: 123px;
-  height: 144.558px;
-  position: absolute;
-  top: 0;
-  right: 0;
-  z-index: 1;
-  opacity: 0.8;
+  width: 80px;
+  height: 95px;
 }
 
+.summary-text,
 .create-task-text {
-  color: #373737;
-  font-family: "Playfair Display", serif;
-  font-size: 28px;
+  color: #FFFFFF;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 22px;
   font-weight: 600;
-  line-height: normal;
-  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
-  position: relative;
-  z-index: 2;
-  margin-top: 18px;
+  text-transform: uppercase;
+  letter-spacing: -0.2px;
 }
 
 /* --- НАВИГАЦИОННАЯ ПАНЕЛЬ --- */
 .nav-panel {
   position: fixed;
-  bottom: 50px;
+  bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
-  width: 230px;
-  height: 69px;
-  background: #CACACF;
-  border-radius: 35px;
-  box-shadow: 
-    10px 10px 30px 0 rgba(174, 174, 192, 0.60),
-    -10px -10px 30px 0 rgba(255, 255, 255, 0.60);
+  width: 90%;
+  max-width: 300px;
+  height: 64px;
+  background: #1A1A1D;
+  border-radius: 32px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
   display: flex;
   align-items: center;
   box-sizing: border-box;
   z-index: 100;
-  overflow: hidden;
+  border: 1px solid #2A2A2F;
+  backdrop-filter: blur(10px);
 }
 
-/* Левая часть - выбранный профиль */
 .nav-left {
   width: 50%;
   height: 100%;
-  background: #FF865E;
-  border-radius: 35px 0 0 35px;
+  background: rgba(255, 45, 126, 0.15);
+  border-radius: 32px 0 0 32px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   position: relative;
-  box-shadow: 
-    10px 10px 10px 0 rgba(255, 255, 255, 0.35) inset,
-    -10px -10px 10px 0 rgba(174, 174, 192, 0.35) inset;
 }
 
-.nav-left::after {
-  content: '';
-  position: absolute;
-  top: 3px;
-  right: -1px;
-  width: 2px;
-  height: 63px;
-  background: linear-gradient(to bottom, 
-    rgba(255, 255, 255, 0.8) 0%, 
-    rgba(255, 255, 255, 0.3) 50%, 
-    rgba(174, 174, 192, 0.3) 100%);
-  z-index: 2;
-}
-
-/* Правая часть - поиск */
 .nav-right {
   width: 50%;
   height: 100%;
@@ -533,57 +434,186 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  position: relative;
 }
 
-.nav-right::before {
-  content: '';
-  position: absolute;
-  top: 3px;
-  left: -1px;
-  width: 2px;
-  height: 63px;
-  background: linear-gradient(to bottom, 
-    rgba(255, 255, 255, 0.8) 0%, 
-    rgba(255, 255, 255, 0.3) 50%, 
-    rgba(174, 174, 192, 0.3) 100%);
-  z-index: 2;
-}
-
-/* Контейнер для иконок */
 .nav-icon-container {
-  width: 54.589px;
-  height: 54.589px;
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 2px;
+  margin-bottom: 4px;
 }
 
 .nav-icon {
-  width: 24px;
-  height: 24px;
+  width: 30px;
+  height: 30px;
 }
 
-/* Текст под иконками */
 .nav-text {
-  color: #CFCFCF;
-  font-family: "Inter", sans-serif;
-  font-size: 10px;
-  font-weight: 500;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+  font-size: 11px;
+  font-weight: 600;
+  color: #A0A0A8;
 }
 
-.nav-right .nav-text {
-  color: #373737;
+.nav-left .nav-text {
+  color: #FF6B35;
 }
 
-/* Стили для иконок */
 .nav-left .nav-icon path {
-  fill: #CFCFCF;
+  fill: #FF6B35 !important;
 }
 
 .nav-right .nav-icon path {
-  fill: #373737;
+  fill: #A0A0A8 !important;
+}
+
+/* МЕДИА-ЗАПРОСЫ */
+
+@media screen and (max-width: 360px) {
+  .container {
+    padding: 16px 12px 90px;
+    gap: 20px;
+  }
+
+  .header, .lider-board, .tasks {
+    max-width: 340px;
+  }
+
+  .buttons-row {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .summary-card, .create-task-card {
+    max-width: 100%;
+    height: 140px;
+  }
+
+  .nav-panel {
+    width: 95%;
+    height: 60px;
+    bottom: 15px;
+  }
+}
+
+@media screen and (min-width: 361px) and (max-width: 480px) {
+  .buttons-row {
+    flex-direction: row;
+  }
+}
+
+@media screen and (min-width: 481px) and (max-width: 768px) {
+  .container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 24px 20px 110px;
+  }
+
+  .header, .lider-board, .tasks, .buttons-row {
+    max-width: 500px;
+  }
+}
+
+@media screen and (min-width: 769px) {
+  .container {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 24px 0 100px;
+  }
+
+  .nicon { width: 85px; height: 100px; }
+  .cicon { width: 95px; height: 110px; }
+
+  .nav-panel { width: 240px; }
+  .nav-icon-container { width: 48px; height: 48px; }
+}
+
+/* Светлая тема */
+.container.light {
+  background: #F2F2F7;
+  color: #1C1C1E;
+}
+
+.container.light .header,
+.container.light .lider-board,
+.container.light .tasks,
+.container.light .summary-card,
+.container.light .create-task-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E5EA;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+}
+
+.container.light .header-bottom {
+  background: #F9F9FB;
+  border-top: 1px solid #E5E5EA;
+}
+
+.container.light .header-bottom strong {
+  color: #E07A3E;
+}
+
+.container.light .text-group .top,
+.container.light .text-task,
+.container.light .summary-text,
+.container.light .create-task-text {
+  color: #1C1C1E;
+}
+
+.container.light .text-group .you {
+  color: #6E6E73;
+}
+
+.container.light .roundd {
+  background: linear-gradient(135deg, #FF8A4A, #FF4A8A);
+  box-shadow: 0 0 12px rgba(255,74,138,0.3);
+}
+
+.container.light .nav-panel {
+  background: rgba(255,255,255,0.82);
+  backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(229,229,234,0.8);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+}
+
+.container.light .nav-left {
+  background: rgba(255,107,53,0.12);
+}
+
+.container.light .nav-left .nav-text {
+  color: #FF6B35;
+}
+
+.container.light .nav-left .nav-icon path {
+  fill: #FF6B35 !important;
+}
+
+.container.light .nav-right .nav-icon path {
+  fill: #6E6E73 !important;
+}
+
+.container.light .nav-text {
+  color: #6E6E73;
+}
+
+.container.light .summary-card:hover,
+.container.light .create-task-card:hover {
+  box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+  border-color: #FF2D7E;
+}
+
+.container.light .nicon,
+.container.light .cicon {
+  opacity: 0.35;
+}
+
+.container.light .moon-back .theme-icon {
+  color: #FFD166; /* цвет солнца в светлой теме */
+}
+/* Убираем подсветку при нажатии на ссылки (особенно на iOS/Android) */
+.lider-board {
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
 }
 </style>
